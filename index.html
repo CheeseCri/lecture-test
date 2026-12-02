@@ -1,65 +1,473 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>페이지 제목</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>샘플 웹 페이지 — Modern HTML5 Starter</title>
   <style>
-    body {
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #0ea5e9;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --accent: #38bdf8;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: system-ui, sans-serif;
-      line-height: 1.7;
-      color: #222;
+      padding: 0;
     }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
     header {
-      background: #0b1f4b;
-      color: #fff;
-      padding: 40px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background-color: color-mix(in srgb, var(--surface) 85%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
       text-align: center;
     }
-    main {
-      max-width: 720px;
-      margin: 32px auto;
-      padding: 0 16px;
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
     }
-    section { margin-bottom: 32px; }
-    footer {
-      text-align: center;
-      color: #888;
-      font-size: 14px;
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 32px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-alt);
+    }
+
+    /* Features Grid */
+    section {
+      padding: 40px 0;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Interactive Demo */
+    .demo-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .demo-box {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    .todo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .todo-item button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .todo-item button:hover {
+      color: #ef4444;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>제목 1</h1>
-    <p>부제목</p>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-badge">A</span>
+        <span>SampleSite</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">특징</a>
+        <a href="#demo">인터랙티브 데모</a>
+        <a href="#contact">푸터</a>
+      </nav>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="테마 전환">
+        🌙 다크 모드
+      </button>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>제목 2</h2>
-      <p>본문 내용</p>
+  <main class="container">
+    <section class="hero">
+      <span class="pill">HTML5 · CSS3 · Vanilla JS</span>
+      <h1>깔끔하고 반응형인<br />웹 페이지 샘플 템플릿</h1>
+      <p>
+        외부 라이브러리 없이 단일 <code>index.html</code> 파일만으로 구성된 모던 스타터 페이지입니다.
+        다크 모드, 반응형 그리드, 간단한 인터랙션이 포함되어 있습니다.
+      </p>
+      <div class="cta-group">
+        <a href="#demo" class="btn btn-primary">데모 해보기</a>
+        <a href="#features" class="btn btn-secondary">구성 살펴보기</a>
+      </div>
     </section>
 
-    <section>
-      <h2>제목 2</h2>
-      <h3>제목 3</h3>
-      <p>본문 내용</p>
-      <ul>
-        <li>목록 1</li>
-        <li>목록 2</li>
-        <li>목록 3</li>
-      </ul>
+    <section id="features">
+      <h2 class="section-title">주요 구성 요소</h2>
+      <p class="section-desc">바로 수정해서 쓸 수 있는 기본 레이아웃 패턴입니다.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="card-icon">🎨</div>
+          <h3>CSS 변수 &amp; 다크 모드</h3>
+          <p><code>:root</code> 커스텀 속성을 활용해 라이트/다크 테마를 손쉽게 전환할 수 있습니다.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">📱</div>
+          <h3>반응형 그리드</h3>
+          <p>CSS Grid의 <code>auto-fit</code>으로 데스크톱과 모바일 화면에 자연스럽게 맞춥니다.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">⚡</div>
+          <h3>의존성 없는 단일 파일</h3>
+          <p>빌드 도구나 패키지 설치 없이 브라우저에서 바로 열어 확인할 수 있습니다.</p>
+        </article>
+      </div>
     </section>
 
-    <section>
-      <h2>제목 2</h2>
-      <p>본문 내용 <a href="https://github.com">링크</a></p>
+    <section id="demo">
+      <div class="demo-box">
+        <div>
+          <h2 class="section-title">간단한 할 일 메모 데모</h2>
+          <p class="section-desc" style="margin-bottom: 0;">
+            입력창에 항목을 적어 추가하거나 삭제하며 JS 동작을 테스트해 보세요.
+          </p>
+          <form id="todoForm" class="form-row">
+            <input id="todoInput" type="text" placeholder="할 일을 입력하세요..." required />
+            <button type="submit" class="btn btn-primary">추가</button>
+          </form>
+        </div>
+        <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+      </div>
     </section>
   </main>
 
-  <footer>푸터</footer>
+  <footer id="contact">
+    <div class="container">
+      <p>© <span id="year"></span> SampleSite. Built with plain HTML, CSS, and JavaScript.</p>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const yearEl = document.getElementById("year");
+    const todoForm = document.getElementById("todoForm");
+    const todoInput = document.getElementById("todoInput");
+    const todoList = document.getElementById("todoList");
+
+    yearEl.textContent = new Date().getFullYear();
+
+    // Theme toggle
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☀️ 라이트 모드" : "🌙 다크 모드";
+    }
+
+    const savedTheme = localStorage.getItem("theme") || "light";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", next);
+      applyTheme(next);
+    });
+
+    // Interactive Todo demo
+    const defaultItems = ["index.html 열어보기", "문구와 색상 커스터마이징하기"];
+
+    function addTodoItem(text) {
+      const li = document.createElement("li");
+      li.className = "todo-item";
+
+      const span = document.createElement("span");
+      span.textContent = text;
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.textContent = "삭제";
+      delBtn.addEventListener("click", () => li.remove());
+
+      li.append(span, delBtn);
+      todoList.appendChild(li);
+    }
+
+    defaultItems.forEach(addTodoItem);
+
+    todoForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const value = todoInput.value.trim();
+      if (!value) return;
+      addTodoItem(value);
+      todoInput.value = "";
+      todoInput.focus();
+    });
+  </script>
 </body>
 </html>
