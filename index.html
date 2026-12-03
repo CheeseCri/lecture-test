@@ -3,471 +3,271 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>샘플 웹 페이지 — Modern HTML5 Starter</title>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent: #0ea5e9;
-      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
-      --radius: 14px;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-alt: #1e293b;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border: #1e293b;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
-      --accent: #38bdf8;
-      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1080px, 92%);
-      margin: 0 auto;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(10px);
-      background-color: color-mix(in srgb, var(--surface) 85%, transparent);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-    }
-
-    .logo {
-      font-weight: 700;
-      font-size: 1.125rem;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .logo-badge {
-      display: inline-grid;
-      place-items: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #ffffff;
-      font-size: 0.875rem;
-      font-weight: 800;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    .theme-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-
-    .theme-btn:hover {
-      border-color: var(--primary);
-      transform: translateY(-1px);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 72px 0 56px;
-      text-align: center;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--primary);
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4.5vw, 3.25rem);
-      line-height: 1.2;
-      letter-spacing: -0.03em;
-      margin-bottom: 16px;
-    }
-
-    .hero p {
-      max-width: 600px;
-      margin: 0 auto 32px;
-      color: var(--text-muted);
-      font-size: 1.05rem;
-    }
-
-    .cta-group {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background-color: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--surface-alt);
-    }
-
-    /* Features Grid */
-    section {
-      padding: 40px 0;
-    }
-
-    .section-title {
-      font-size: 1.5rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-
-    .section-desc {
-      color: var(--text-muted);
-      margin-bottom: 28px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--primary);
-    }
-
-    .card-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      margin-bottom: 14px;
-    }
-
-    .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* Interactive Demo */
-    .demo-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    @media (max-width: 720px) {
-      .demo-box {
-        grid-template-columns: 1fr;
-      }
-      .nav-links {
-        display: none;
-      }
-    }
-
-    .form-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    input[type="text"] {
-      flex: 1;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    input[type="text"]:focus {
-      border-color: var(--primary);
-    }
-
-    .todo-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .todo-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      background: var(--surface-alt);
-      border-radius: 10px;
-      font-size: 0.95rem;
-    }
-
-    .todo-item button {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-
-    .todo-item button:hover {
-      color: #ef4444;
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 48px;
-      padding: 28px 0;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-  </style>
+  <title>국세청 주요 업무 안내 포털 | 국민과 함께하는 공정한 세정</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="#" class="logo">
-        <span class="logo-badge">A</span>
-        <span>SampleSite</span>
+  <!-- 정부 공식 배너 -->
+  <div class="gov-banner">
+    <div class="container gov-banner-inner">
+      <div class="gov-badge">
+        <span class="taegeuk-dot" aria-hidden="true"></span>
+        <span>이 누리집은 대한민국 국세청 주요 업무 안내 포털입니다.</span>
+      </div>
+      <div class="gov-utils">
+        <span class="font-label">글자크기</span>
+        <button type="button" class="util-btn" id="font-dec" aria-label="글자 작게">-</button>
+        <button type="button" class="util-btn" id="font-reset" aria-label="글자 기본크기">기본</button>
+        <button type="button" class="util-btn" id="font-inc" aria-label="글자 크게">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="국세청 주요 업무 안내 포털 홈">
+        <svg class="logo-mark" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#0F2C59"/>
+          <circle cx="18" cy="18" r="10" stroke="#FFFFFF" stroke-width="2.2"/>
+          <path d="M18 8V28M8 18H28" stroke="#60A5FA" stroke-width="2"/>
+          <circle cx="18" cy="18" r="4" fill="#FFFFFF"/>
+        </svg>
+        <div class="logo-text">
+          <strong>국세청</strong>
+          <span>국민을 위한 국세행정 안내</span>
+        </div>
       </a>
-      <nav class="nav-links">
-        <a href="#features">특징</a>
-        <a href="#demo">인터랙티브 데모</a>
-        <a href="#contact">푸터</a>
+
+      <nav class="main-nav" aria-label="주 메뉴">
+        <a href="#duties">주요 업무</a>
+        <a href="#calendar">세무 일정</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="#support">상담·민원</a>
       </nav>
-      <button id="themeToggle" class="theme-btn" type="button" aria-label="테마 전환">
-        🌙 다크 모드
-      </button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <span class="pill">HTML5 · CSS3 · Vanilla JS</span>
-      <h1>깔끔하고 반응형인<br />웹 페이지 샘플 템플릿</h1>
-      <p>
-        외부 라이브러리 없이 단일 <code>index.html</code> 파일만으로 구성된 모던 스타터 페이지입니다.
-        다크 모드, 반응형 그리드, 간단한 인터랙션이 포함되어 있습니다.
-      </p>
-      <div class="cta-group">
-        <a href="#demo" class="btn btn-primary">데모 해보기</a>
-        <a href="#features" class="btn btn-secondary">구성 살펴보기</a>
-      </div>
-    </section>
+  <!-- 히어로 섹션 -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <span class="hero-eyebrow">국민과 함께하는 공정하고 투명한 세정</span>
+        <h1>국세청의 주요 업무를<br />한눈에 확인하세요</h1>
+        <p class="hero-desc">
+          세금 신고·납부 지원부터 근로·자녀장려금, 연말정산 간소화, 납세자 권익보호까지
+          국민 생활과 밀접한 국세청의 핵심 업무와 이용 방법을 알기 쉽게 안내합니다.
+        </p>
 
-    <section id="features">
-      <h2 class="section-title">주요 구성 요소</h2>
-      <p class="section-desc">바로 수정해서 쓸 수 있는 기본 레이아웃 패턴입니다.</p>
-      <div class="grid">
-        <article class="card">
-          <div class="card-icon">🎨</div>
-          <h3>CSS 변수 &amp; 다크 모드</h3>
-          <p><code>:root</code> 커스텀 속성을 활용해 라이트/다크 테마를 손쉽게 전환할 수 있습니다.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon">📱</div>
-          <h3>반응형 그리드</h3>
-          <p>CSS Grid의 <code>auto-fit</code>으로 데스크톱과 모바일 화면에 자연스럽게 맞춥니다.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon">⚡</div>
-          <h3>의존성 없는 단일 파일</h3>
-          <p>빌드 도구나 패키지 설치 없이 브라우저에서 바로 열어 확인할 수 있습니다.</p>
-        </article>
-      </div>
-    </section>
+        <form class="hero-search" id="search-form" role="search">
+          <label for="search-input" class="sr-only">업무 또는 세목 검색</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="찾으시는 업무나 세목을 입력하세요 (예: 종합소득세, 장려금, 연말정산)"
+            autocomplete="off"
+          />
+          <button type="submit">검색</button>
+        </form>
 
-    <section id="demo">
-      <div class="demo-box">
-        <div>
-          <h2 class="section-title">간단한 할 일 메모 데모</h2>
-          <p class="section-desc" style="margin-bottom: 0;">
-            입력창에 항목을 적어 추가하거나 삭제하며 JS 동작을 테스트해 보세요.
-          </p>
-          <form id="todoForm" class="form-row">
-            <input id="todoInput" type="text" placeholder="할 일을 입력하세요..." required />
-            <button type="submit" class="btn btn-primary">추가</button>
-          </form>
+        <div class="quick-tags" aria-label="추천 검색어">
+          <span>자주 찾는 키워드:</span>
+          <button type="button" class="tag-btn" data-keyword="종합소득세">종합소득세</button>
+          <button type="button" class="tag-btn" data-keyword="장려금">근로·자녀장려금</button>
+          <button type="button" class="tag-btn" data-keyword="연말정산">연말정산</button>
+          <button type="button" class="tag-btn" data-keyword="민원">민원증명</button>
         </div>
-        <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+      </div>
+
+      <aside class="hero-quick-panel" aria-label="핵심 바로가기">
+        <h2>국민 생활 핵심 서비스</h2>
+        <ul class="quick-links">
+          <li>
+            <a href="#duties" data-filter="tax">
+              <span class="ql-title">홈택스 전자신고·납부</span>
+              <span class="ql-sub">세무서 방문 없이 간편한 신고</span>
+            </a>
+          </li>
+          <li>
+            <a href="#duties" data-filter="welfare">
+              <span class="ql-title">근로·자녀장려금</span>
+              <span class="ql-sub">일하는 가구를 위한 소득 지원</span>
+            </a>
+          </li>
+          <li>
+            <a href="#duties" data-filter="service">
+              <span class="ql-title">연말정산 간소화</span>
+              <span class="ql-sub">공제자료 일괄 조회 및 제출</span>
+            </a>
+          </li>
+          <li>
+            <a href="#duties" data-filter="rights">
+              <span class="ql-title">납세자 권익보호</span>
+              <span class="ql-sub">권리보호요청 및 불복청구 안내</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 주요 업무 섹션 -->
+  <main>
+    <section id="duties" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>국세청 주요 업무 안내</h2>
+            <p>분야별 업무를 선택하시면 상세 내용과 이용 방법을 확인하실 수 있습니다.</p>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="업무 분야 필터">
+            <button type="button" class="tab-btn active" data-category="all" role="tab" aria-selected="true">전체</button>
+            <button type="button" class="tab-btn" data-category="tax" role="tab" aria-selected="false">신고·납부</button>
+            <button type="button" class="tab-btn" data-category="welfare" role="tab" aria-selected="false">복지세정</button>
+            <button type="button" class="tab-btn" data-category="service" role="tab" aria-selected="false">납세서비스</button>
+            <button type="button" class="tab-btn" data-category="fair" role="tab" aria-selected="false">공정과세</button>
+            <button type="button" class="tab-btn" data-category="rights" role="tab" aria-selected="false">권익보호</button>
+          </div>
+        </div>
+
+        <div id="search-status" class="search-status" hidden></div>
+        <div id="duties-grid" class="duties-grid"></div>
+      </div>
+    </section>
+
+    <!-- 재산·자산 세정 안내 -->
+    <section id="property-guide" class="section">
+      <div class="container property-spotlight">
+        <div class="property-media">
+          <img src="images/property-tax.jpg" alt="주택, 아파트, 세무 서류 및 계산기를 형상화한 재산·자산 세정 안내 일러스트" />
+        </div>
+        <div class="property-content">
+          <span class="duty-badge">재산·자산 세정</span>
+          <h2>부동산·금융자산 관련 세금 안내</h2>
+          <p>
+            주택·토지 거래나 자산 승계 과정에서 발생하는 양도소득세, 상속·증여세, 종합부동산세를
+            국민이 미리 계산하고 정확히 신고할 수 있도록 맞춤형 안내 서비스를 제공합니다.
+          </p>
+          <ul class="property-list">
+            <li><strong>양도소득세</strong>: 부동산·주식 양도 시 비과세·감면 요건 및 모의계산 지원</li>
+            <li><strong>상속·증여세</strong>: 재산 평가 방법, 공제 한도 및 기한 내 신고 안내</li>
+            <li><strong>종합부동산세</strong>: 주택·토지 보유 현황에 따른 합산배제·특례 신청</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 세무 일정 섹션 -->
+    <section id="calendar" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>주요 세무 일정 안내</h2>
+            <p>연간 주요 세금 신고·납부 및 장려금 신청 시기를 미리 확인하세요.</p>
+          </div>
+          <div class="calendar-filter">
+            <label for="quarter-select" class="sr-only">분기 선택</label>
+            <select id="quarter-select">
+              <option value="all">전체 일정</option>
+              <option value="q1">1분기 (1~3월)</option>
+              <option value="q2">2분기 (4~6월)</option>
+              <option value="q3">3분기 (7~9월)</option>
+              <option value="q4">4분기 (10~12월)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </div>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>자주 묻는 질문 (FAQ)</h2>
+            <p>국민 여러분이 가장 많이 문의하시는 세무 궁금증을 모았습니다.</p>
+          </div>
+        </div>
+        <div id="faq-list" class="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- 상담 및 민원 안내 -->
+    <section id="support" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>상담 및 민원 이용 안내</h2>
+            <p>세금 관련 문의나 민원 서류 발급이 필요할 때 아래 창구를 이용하세요.</p>
+          </div>
+        </div>
+
+        <div class="support-grid">
+          <div class="support-card">
+            <span class="support-badge">전화 상담</span>
+            <h3>국세상담센터 126</h3>
+            <p>평일 09:00 ~ 18:00 (국세청 대표 상담전화)로 세법 상담, 홈택스 이용 안내를 받으실 수 있습니다.</p>
+          </div>
+          <div class="support-card">
+            <span class="support-badge">온라인</span>
+            <h3>홈택스 · 손택스</h3>
+            <p>PC(홈택스)와 모바일 앱(손택스)을 통해 365일 세금 신고, 민원증명 발급, 전자세금계산서 조회가 가능합니다.</p>
+          </div>
+          <div class="support-card">
+            <span class="support-badge">방문 민원</span>
+            <h3>전국 세무서 민원봉사실</h3>
+            <p>사업자등록, 제증명 발급, 납세자보호담당관 상담 등 대면 민원 업무를 지원합니다.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer id="contact">
-    <div class="container">
-      <p>© <span id="year"></span> SampleSite. Built with plain HTML, CSS, and JavaScript.</p>
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>대한민국 국세청 (National Tax Service)</strong>
+        <p>세종특별자치시 국세청로 8-14 (정부세종2청사) | 국세상담센터 ☎ 126</p>
+      </div>
+      <p class="copyright">© 2026 National Tax Service Information Portal. 국민을 위한 안내용 포털입니다.</p>
     </div>
   </footer>
 
-  <script>
-    const root = document.documentElement;
-    const themeToggle = document.getElementById("themeToggle");
-    const yearEl = document.getElementById("year");
-    const todoForm = document.getElementById("todoForm");
-    const todoInput = document.getElementById("todoInput");
-    const todoList = document.getElementById("todoList");
+  <!-- 상세 정보 모달 -->
+  <div id="detail-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="창 닫기">&times;</button>
+      <span id="modal-category" class="modal-badge"></span>
+      <h3 id="modal-title"></h3>
+      <p id="modal-summary" class="modal-summary"></p>
+      <div class="modal-meta">
+        <div>
+          <h4>주요 대상</h4>
+          <p id="modal-target"></p>
+        </div>
+        <div>
+          <h4>이용 및 신청 방법</h4>
+          <p id="modal-method"></p>
+        </div>
+        <div>
+          <h4>핵심 안내사항</h4>
+          <ul id="modal-points"></ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="modal-contact" id="modal-contact"></span>
+        <button type="button" class="btn-primary" id="modal-confirm">확인</button>
+      </div>
+    </div>
+  </div>
 
-    yearEl.textContent = new Date().getFullYear();
-
-    // Theme toggle
-    function applyTheme(theme) {
-      root.setAttribute("data-theme", theme);
-      themeToggle.textContent = theme === "dark" ? "☀️ 라이트 모드" : "🌙 다크 모드";
-    }
-
-    const savedTheme = localStorage.getItem("theme") || "light";
-    applyTheme(savedTheme);
-
-    themeToggle.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      localStorage.setItem("theme", next);
-      applyTheme(next);
-    });
-
-    // Interactive Todo demo
-    const defaultItems = ["index.html 열어보기", "문구와 색상 커스터마이징하기"];
-
-    function addTodoItem(text) {
-      const li = document.createElement("li");
-      li.className = "todo-item";
-
-      const span = document.createElement("span");
-      span.textContent = text;
-
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.textContent = "삭제";
-      delBtn.addEventListener("click", () => li.remove());
-
-      li.append(span, delBtn);
-      todoList.appendChild(li);
-    }
-
-    defaultItems.forEach(addTodoItem);
-
-    todoForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const value = todoInput.value.trim();
-      if (!value) return;
-      addTodoItem(value);
-      todoInput.value = "";
-      todoInput.focus();
-    });
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
